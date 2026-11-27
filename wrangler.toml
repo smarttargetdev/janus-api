@@ -1,4 +1,4 @@
-name = "janus-webapi"
+name = "janus-api"
 main = "source/index.ts"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
@@ -11,14 +11,14 @@ enabled = true
 # e cole o database_id retornado aqui.
 [[d1_databases]]
 binding = "DB"
-database_name = "janus-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "janus-data"
+database_id = "8d15ac38-5d09-4d25-9719-fa0d36109d61"
 
 # R2: armazenamento dos arquivos de áudio/vídeo/foto.
 # Crie com: wrangler r2 bucket create janus-recordings
 [[r2_buckets]]
 binding = "RECORDINGS"
-bucket_name = "janus-recordings"
+bucket_name = "janus-store"
 
 # Secrets (não coloque valores reais aqui — defina com `wrangler secret put`):
 #   wrangler secret put AGENT_SHARED_KEY
