@@ -3,22 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare": "npm run create:database && npm run create:bucket",
+    "prepareaaa": "npm run create:database && npm run create:bucket",
     "create:database": "npx wrangler d1 create janus-data",
     "create:bucket": "npx wrangler r2 bucket create janus-store",
     "dev": "wrangler dev",
-    "build": "npm run prepare; npm run migrate:remote",
+    "build": "npm run migrate:remote",
     "deploy": "npm run build && wrangler deploy",
     "migrate:local": "wrangler d1 execute janus-data --local --file=./schema.sql",
     "migrate:remote": "wrangler d1 execute janus-data --remote --file=./schema.sql",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "^4.6.9"
+    "hono": "latest"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20241106.0",
-    "typescript": "^5.6.3",
-    "wrangler": "^3.86.1"
+    "@cloudflare/workers-types": "latest",
+    "typescript": "latest",
+    "wrangler": "latest"
   }
 }
