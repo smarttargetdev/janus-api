@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prepare": "npm install && { npm run create:database; npm run create:bucket }",
+    "create:database": "npx wrangler d1 create janus-data",
+    "create:bucket": "npx wrangler r2 bucket create janus-store",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "db:migrate:local": "wrangler d1 execute janus-data --local --file=./schema.sql",
-    "db:migrate:remote": "wrangler d1 execute janus-data --remote --file=./schema.sql",
+    "build": "npm run prepare; npm run migrate:remote",
+    "deploy": "npm run buuld && wrangler deploy",
+    "migrate:local": "wrangler d1 execute janus-data --local --file=./schema.sql",
+    "migrate:remote": "wrangler d1 execute janus-data --remote --file=./schema.sql",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
