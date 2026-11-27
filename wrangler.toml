@@ -1,0 +1,30 @@
+name = "janus-webapi"
+main = "source/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+# D1: metadados de dispositivos e comandos.
+# Crie com: wrangler d1 create janus-db
+# e cole o database_id retornado aqui.
+[[d1_databases]]
+binding = "DB"
+database_name = "janus-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# R2: armazenamento dos arquivos de áudio/vídeo/foto.
+# Crie com: wrangler r2 bucket create janus-recordings
+[[r2_buckets]]
+binding = "RECORDINGS"
+bucket_name = "janus-recordings"
+
+# Secrets (não coloque valores reais aqui — defina com `wrangler secret put`):
+#   wrangler secret put AGENT_SHARED_KEY
+#   wrangler secret put FRONTEND_API_KEY
+[vars]
+# Placeholders só para `wrangler dev` local; em produção use secrets reais.
+AGENT_SHARED_KEY = "dev-agent-key-change-me"
+FRONTEND_API_KEY = "dev-frontend-key-change-me"
+DEFAULT_POLL_INTERVAL_SECONDS = "15"
