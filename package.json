@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare": "npm install && { npm run create:database; npm run create:bucket }",
+    "prepare": "npm install && { npm run create:database; npm run create:bucket; }",
     "create:database": "npx wrangler d1 create janus-data",
     "create:bucket": "npx wrangler r2 bucket create janus-store",
     "dev": "wrangler dev",
