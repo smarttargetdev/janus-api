@@ -25,6 +25,4 @@ bucket_name = "janus-store"
 #   wrangler secret put FRONTEND_API_KEY
 [vars]
 # Placeholders só para `wrangler dev` local; em produção use secrets reais.
-AGENT_SHARED_KEY = "dev-agent-key-change-me"
-FRONTEND_API_KEY = "dev-frontend-key-change-me"
 DEFAULT_POLL_INTERVAL_SECONDS = "15"
